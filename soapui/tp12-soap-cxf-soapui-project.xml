@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project xmlns:con="http://eviware.com/soapui/config"
+                    id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a01"
+                    name="TP12 - Service SOAP Apache CXF"
+                    resourceRoot=""
+                    soapui-version="5.7.2"
+                    activeEnvironment="Default">
+  <con:settings/>
+  <con:interface xsi:type="con:WsdlInterface"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a02"
+                 name="HelloServiceSoapBinding"
+                 type="wsdl"
+                 bindingName="{http://api.cxf.acme.com/}HelloServiceSoapBinding"
+                 soapVersion="1_1"
+                 anonymous="optional"
+                 definition="http://localhost:8080/services/hello?wsdl">
+    <con:settings/>
+    <con:endpoints>
+      <con:endpoint>http://localhost:8080/services/hello</con:endpoint>
+      <con:endpoint>http://localhost:8080/services/hello-secure</con:endpoint>
+    </con:endpoints>
+    <con:operation id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a03"
+                   isOneWay="false"
+                   action=""
+                   name="FindPerson"
+                   bindingOperationName="FindPerson"
+                   type="Request-Response"
+                   inputName=""
+                   receivesAttachments="false"
+                   sendsAttachments="false"
+                   anonymous="optional">
+      <con:settings/>
+      <con:call id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a04" name="FindPerson">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>http://localhost:8080/services/hello</con:endpoint>
+        <con:request id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a05"
+                     name="FindPerson - plain"
+                     externalEndpoint="http://localhost:8080/services/hello">
+          <con:settings/>
+          <con:encoding>UTF-8</con:encoding>
+          <con:endpoint>http://localhost:8080/services/hello</con:endpoint>
+          <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:api="http://api.cxf.acme.com/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <api:FindPerson>
+         <id>P-777</id>
+      </api:FindPerson>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+          <con:credentials>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+          <con:wsrmConfig version="1.2"/>
+        </con:request>
+        <con:request id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a06"
+                     name="FindPerson - secure (UsernameToken)"
+                     externalEndpoint="http://localhost:8080/services/hello-secure">
+          <con:settings/>
+          <con:encoding>UTF-8</con:encoding>
+          <con:endpoint>http://localhost:8080/services/hello-secure</con:endpoint>
+          <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:api="http://api.cxf.acme.com/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <api:FindPerson>
+         <id>P-777</id>
+      </api:FindPerson>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+          <con:credentials>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:wssContainer>
+            <con:entry type="UsernameToken" username="student" password="secret123" outgoing="true">
+              <con:configuration>
+                <entry name="passwordType" value="PasswordText"/>
+                <entry name="addCreated" value="true"/>
+                <entry name="addNonce" value="false"/>
+              </con:configuration>
+            </con:entry>
+          </con:wssContainer>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+          <con:wsrmConfig version="1.2"/>
+        </con:request>
+      </con:call>
+    </con:operation>
+    <con:operation id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a07"
+                   isOneWay="false"
+                   action=""
+                   name="SayHello"
+                   bindingOperationName="SayHello"
+                   type="Request-Response"
+                   inputName=""
+                   receivesAttachments="false"
+                   sendsAttachments="false"
+                   anonymous="optional">
+      <con:settings/>
+      <con:call id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a08" name="SayHello">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>http://localhost:8080/services/hello</con:endpoint>
+        <con:request id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a09"
+                     name="SayHello - plain (Karim)"
+                     externalEndpoint="http://localhost:8080/services/hello">
+          <con:settings/>
+          <con:encoding>UTF-8</con:encoding>
+          <con:endpoint>http://localhost:8080/services/hello</con:endpoint>
+          <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:api="http://api.cxf.acme.com/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <api:SayHello>
+         <name>Karim</name>
+      </api:SayHello>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+          <con:credentials>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+          <con:wsrmConfig version="1.2"/>
+        </con:request>
+        <con:request id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a10"
+                     name="SayHello - secure (UsernameToken)"
+                     externalEndpoint="http://localhost:8080/services/hello-secure">
+          <con:settings/>
+          <con:encoding>UTF-8</con:encoding>
+          <con:endpoint>http://localhost:8080/services/hello-secure</con:endpoint>
+          <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:api="http://api.cxf.acme.com/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <api:SayHello>
+         <name>Etudiant</name>
+      </api:SayHello>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+          <con:credentials>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:wssContainer>
+            <con:entry type="UsernameToken" username="student" password="secret123" outgoing="true">
+              <con:configuration>
+                <entry name="passwordType" value="PasswordText"/>
+                <entry name="addCreated" value="true"/>
+                <entry name="addNonce" value="false"/>
+              </con:configuration>
+            </con:entry>
+          </con:wssContainer>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+          <con:wsrmConfig version="1.2"/>
+        </con:request>
+        <con:request id="7d3f1c2a-4b5e-4f60-9a71-2c8d1e5f0a11"
+                     name="SayHello - secure SANS token (doit echouer)"
+                     externalEndpoint="http://localhost:8080/services/hello-secure">
+          <con:settings/>
+          <con:encoding>UTF-8</con:encoding>
+          <con:endpoint>http://localhost:8080/services/hello-secure</con:endpoint>
+          <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:api="http://api.cxf.acme.com/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <api:SayHello>
+         <name>Anonyme</name>
+      </api:SayHello>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+          <con:credentials>
+            <con:authType>No Authorization</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+          <con:wsrmConfig version="1.2"/>
+        </con:request>
+      </con:call>
+    </con:operation>
+  </con:interface>
+  <con:settings/>
+</con:soapui-project>
